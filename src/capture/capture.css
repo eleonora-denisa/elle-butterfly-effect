@@ -1,0 +1,238 @@
+/* Capture layer: sized for a 1080 × 1920 viewport. Every value is driven by simulation time from
+   capture.ts, so CSS transitions and animations are switched off here. */
+
+body.capture,
+body.capture * {
+  transition: none !important;
+  animation: none !important;
+}
+body.capture #stage {
+  cursor: none;
+}
+
+.cap {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  font-family: var(--mono);
+  color: var(--pearl);
+}
+
+.cap-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+.cap-cursor::before,
+.cap-cursor::after {
+  content: '';
+  position: absolute;
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgb(255 244 250 / 0.85);
+  box-shadow: 0 0 18px rgb(255 105 180 / 0.55), inset 0 0 10px rgb(255 105 180 / 0.25);
+}
+.cap-cursor::after {
+  border-color: rgb(255 105 180 / 0.9);
+  transform: scale(calc(1 + var(--tap, 1) * 2.4));
+  opacity: calc(1 - var(--tap, 1));
+}
+.cap-cursor-dot {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pearl);
+  box-shadow: 0 0 10px var(--rose);
+}
+
+.cap-phrase {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  white-space: nowrap;
+  font: italic 400 58px/1.1 var(--serif);
+  color: var(--pearl);
+  text-shadow: 0 0 26px rgb(255 54 155 / 0.75), 0 2px 4px rgb(0 0 0 / 0.8);
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgb(255 214 232 / 0.4);
+  opacity: 0;
+}
+
+.cap-finale {
+  position: absolute;
+  left: 70px;
+  right: 70px;
+  top: 250px;
+  text-align: center;
+  opacity: 0;
+}
+.cap-finale p {
+  margin: 0;
+}
+.cap-finale-for {
+  font: 500 27px/1.3 var(--mono);
+  letter-spacing: 0.22em;
+  color: var(--rose);
+  margin-bottom: 22px !important;
+}
+.cap-finale-line {
+  font: italic 400 76px/1.06 var(--serif);
+  text-shadow: 0 0 40px rgb(255 105 180 / 0.45);
+}
+.cap-finale-note {
+  margin-top: 26px !important;
+  font: 400 42px/1.25 var(--serif);
+  color: rgb(255 214 232 / 0.9);
+}
+.cap-finale-sub {
+  margin-top: 26px !important;
+  font: 500 24px/1 var(--mono);
+  letter-spacing: 0.22em;
+  color: rgb(232 232 240 / 0.62);
+}
+
+.cap-code {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  top: 600px;
+  margin: 0;
+  padding: 34px 34px 38px;
+  background: rgb(5 3 6 / 0.8);
+  border: 1px solid rgb(255 105 180 / 0.35);
+  box-shadow: 0 30px 120px rgb(0 0 0 / 0.6);
+  opacity: 0;
+}
+.cap-code-title {
+  font: 500 22px/1.35 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--rose);
+  margin-bottom: 22px;
+}
+.cap-code-body {
+  margin: 0;
+  font: 400 19.5px/1.5 var(--mono);
+  color: rgb(255 244 250 / 0.9);
+  white-space: pre;
+  overflow: hidden;
+}
+
+.cap-stat {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1250px;
+  margin: 0;
+  text-align: center;
+  font: 500 34px/1 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--pearl);
+  text-shadow: 0 0 20px rgb(0 0 0 / 0.9);
+  opacity: 0;
+}
+.cap-stat em {
+  font-style: normal;
+  color: var(--rose);
+}
+
+/* edited pass only */
+.cap-edit {
+  display: none;
+}
+body.cap-edited .cap-edit {
+  display: block;
+}
+.cap-e {
+  position: absolute;
+  margin: 0;
+  opacity: 0;
+}
+.cap-e em {
+  text-shadow: none;
+  filter: drop-shadow(0 0 18px rgb(255 54 155 / 0.45));
+  font-style: italic;
+  background: linear-gradient(176deg, #fff4fa 4%, #ffd6e8 30%, #ff69b4 60%, #ff369b 78%, #ffd6e8 98%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.06em;
+}
+.cap-kicker {
+  left: 76px;
+  top: 196px;
+  font: 500 25px/1 var(--mono);
+  letter-spacing: 0.26em;
+  color: rgb(255 214 232 / 0.78);
+}
+.cap-hook {
+  left: 72px;
+  right: 170px;
+  top: 262px;
+  font: italic 400 84px/1.02 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--pearl);
+  text-shadow: 0 4px 30px rgb(5 3 6 / 0.85), 0 0 2px rgb(5 3 6 / 0.6);
+}
+.cap-mid {
+  left: 72px;
+  right: 170px;
+  top: 300px;
+  font: italic 400 68px/1.05 var(--serif);
+  color: var(--pearl);
+  text-shadow: 0 4px 30px rgb(5 3 6 / 0.9);
+}
+.cap-cta {
+  left: 72px;
+  right: 170px;
+  top: 1388px;
+  font: 500 30px/1.35 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--pearl);
+  padding: 18px 0 0;
+  border-top: 2px solid rgb(255 105 180 / 0.55);
+  text-shadow: 0 2px 16px rgb(5 3 6 / 0.9);
+}
+.cap-brand {
+  display: none;
+}
+.cap-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 760px;
+  background: linear-gradient(180deg, rgb(5 3 6 / 0.82) 0%, rgb(5 3 6 / 0.62) 45%, rgb(5 3 6 / 0) 100%);
+  opacity: 0;
+}
+
+.cap-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgb(255 244 250 / 0.9), rgb(255 105 180 / 0.25) 60%, transparent 80%);
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+/* the real personalization dialog, scaled up for a phone-sized video */
+body.capture .gift {
+  zoom: 1.75;
+}
+body.capture .gift::backdrop {
+  backdrop-filter: none;
+  background: rgb(5 3 6 / 0.55);
+}
+body.capture .btn.is-pressed {
+  background: rgb(255 105 180 / 0.55);
+  border-color: var(--pearl);
+}
