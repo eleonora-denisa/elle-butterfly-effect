@@ -1,0 +1,39 @@
+{
+  "name": "elle-butterfly-effect",
+  "private": true,
+  "version": "1.0.0",
+  "description": "You Give Me Butterflies — a 3D butterfly made of 12,000 rendered romantic words. An interactive experience by elle.exe.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Denisa Eleonora Lupu (elle.exe)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "capture": "node scripts/capture-screens.mjs",
+    "render": "node scripts/render-video.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eleonora-denisa/elle-butterfly-effect.git"
+  },
+  "homepage": "https://eleonora-denisa.github.io/elle-butterfly-effect/",
+  "dependencies": {
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/three": "^0.187.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4"
+  }
+}
