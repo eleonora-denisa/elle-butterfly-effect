@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>You Give Me Butterflies — an interactive experience by elle.exe</title>
+    <meta name="description" content="A 3D butterfly made of 12,000 rendered romantic words. Explore it, read it, let it go, and send one to someone who gives you butterflies. An interactive experience by elle.exe." />
+    <meta name="theme-color" content="#050306" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eleonora-denisa.github.io/elle-butterfly-effect/" />
+    <meta property="og:title" content="You Give Me Butterflies — elle.exe" />
+    <meta property="og:description" content="12,000 words. one butterfly. endless feelings ♡ some feelings can only be coded." />
+    <meta property="og:image" content="https://eleonora-denisa.github.io/elle-butterfly-effect/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class="is-intro">
+    <canvas id="stage" aria-hidden="true"></canvas>
+
+    <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <header class="top ui">
+      <a class="brand" href="https://github.com/eleonora-denisa" target="_blank" rel="noopener noreferrer" aria-label="elle.exe on GitHub">
+        <img src="./assets/logo-e.webp" alt="" width="30" height="30" />
+        <span class="brand-word">elle<span class="ext">.exe</span></span>
+        <span class="no">no. 002</span>
+      </a>
+      <nav class="controls" aria-label="Experience controls">
+        <button id="sound" class="ctl" type="button" aria-pressed="false" title="Sound (M)">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="ctl-label">sound <b>off</b></span>
+        </button>
+        <button id="quality" class="ctl ctl-quality" type="button" title="Rendering quality">
+          <span class="ctl-label">quality <b>auto</b></span>
+        </button>
+        <button id="replay" class="ctl" type="button" title="Replay from the beginning (R)" aria-label="Replay from the beginning">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M4.4 1.9v2.9h2.9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="ctl-label">replay</span>
+        </button>
+      </nav>
+    </header>
+
+    <section class="title ui" aria-label="About this experience">
+      <p class="kicker">no. 002 <span class="sep">/</span> 12,000 words</p>
+      <h1>you give me <em>butterflies</em></h1>
+      <p class="credit">an interactive experience by <a href="https://github.com/eleonora-denisa/elle-butterfly-effect" target="_blank" rel="noopener noreferrer">elle.exe</a></p>
+    </section>
+
+    <button id="gift-open" class="gift-open ui" type="button" aria-haspopup="dialog">
+      <span>make someone feel butterflies</span> <span aria-hidden="true">♡</span>
+    </button>
+
+    <div id="caption" class="caption" aria-live="polite">
+      <p class="caption-line"></p>
+    </div>
+
+    <button id="touch" class="touch" type="button">
+      <span class="touch-ring" aria-hidden="true"></span>
+      <span class="touch-label">touch the feeling</span>
+    </button>
+    <button id="skip" class="skip ui" type="button">skip intro <span aria-hidden="true">→</span></button>
+
+    <div id="actions" class="actions ui" role="group" aria-label="Butterfly actions">
+      <button id="heartbeat" class="act" type="button" aria-pressed="false" title="Heartbeat mode (H)">
+        <span class="beat-dot" aria-hidden="true"></span>heartbeat
+      </button>
+      <span class="act-sep" aria-hidden="true"></span>
+      <button id="release" class="act act-main" type="button" title="Let them fly (Space)">let them fly</button>
+    </div>
+    <p id="hint" class="hint ui" aria-hidden="true">
+      <span class="hint-fine">hover the words · drag to turn · scroll to read up close · touch the body to let go</span>
+      <span class="hint-touch">tap the wings · drag to turn · pinch to read · tap the body to let go</span>
+    </p>
+
+    <div id="phrase" class="phrase" role="status" aria-live="polite"></div>
+
+    <section id="finale" class="finale" aria-live="polite">
+      <p class="finale-for" id="finale-for"></p>
+      <p class="finale-line" id="finale-line"></p>
+      <p class="finale-note" id="finale-note"></p>
+      <p class="finale-sub" id="finale-sub">some feelings can only be coded.</p>
+      <div class="finale-actions">
+        <button id="again" class="act" type="button">let them fly again</button>
+        <span class="act-sep" aria-hidden="true"></span>
+        <button id="restart" class="act" type="button">start over</button>
+      </div>
+      <p class="signature">crafted by elle.exe ♡
+        <span class="sig-links">
+          <a href="https://github.com/eleonora-denisa/elle-butterfly-effect" target="_blank" rel="noopener noreferrer">source</a>
+          <a href="https://www.tiktok.com/@elle.exe12" target="_blank" rel="noopener noreferrer">@elle.exe12</a>
+        </span>
+      </p>
+    </section>
+
+    <button id="stage-focus" class="stage-focus" type="button"
+      aria-label="The butterfly, made of 12,000 words. Enter: read a phrase. Space: let the butterflies go. H: heartbeat. Arrow keys: turn. Plus and minus: zoom.">
+    </button>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="gift" class="gift" aria-labelledby="gift-title">
+      <form id="gift-form" class="gift-form" method="dialog" novalidate>
+        <header class="gift-head">
+          <p class="kicker">personal butterfly</p>
+          <h2 id="gift-title">make someone <em>feel butterflies</em></h2>
+          <button class="gift-close" type="button" id="gift-close" aria-label="Close">×</button>
+        </header>
+
+        <div class="field">
+          <label for="g-to">their first name</label>
+          <input id="g-to" name="to" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="mila" required />
+        </div>
+        <div class="field">
+          <label for="g-from">your first name <span class="opt">optional</span></label>
+          <input id="g-from" name="from" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="sam" />
+        </div>
+        <div class="field">
+          <label for="g-msg">a short message <span class="opt" id="g-count">0 / 90</span></label>
+          <textarea id="g-msg" name="msg" maxlength="90" rows="2" placeholder="you make ordinary days feel like summer"></textarea>
+        </div>
+        <div class="field">
+          <label for="g-date">a date that matters <span class="opt">optional</span></label>
+          <input id="g-date" name="date" type="date" min="1900-01-01" max="2100-12-31" />
+        </div>
+        <fieldset class="field moods">
+          <legend>mood</legend>
+          <div class="mood-list">
+            <label><input type="radio" name="mood" value="first" /> <span>first butterflies</span></label>
+            <label><input type="radio" name="mood" value="falling" /> <span>falling in love</span></label>
+            <label><input type="radio" name="mood" value="still" checked /> <span>still choosing you</span></label>
+            <label><input type="radio" name="mood" value="missing" /> <span>missing you</span></label>
+            <label><input type="radio" name="mood" value="forever" /> <span>forever</span></label>
+          </div>
+        </fieldset>
+
+        <p class="gift-error" id="gift-error" role="alert"></p>
+
+        <div class="gift-actions">
+          <button type="button" class="btn btn-main" id="g-preview">preview it</button>
+          <button type="button" class="btn" id="g-copy">copy link</button>
+          <button type="button" class="btn" id="g-share" hidden>share</button>
+          <button type="button" class="btn btn-quiet" id="g-reset">reset</button>
+        </div>
+        <label class="link-label" for="g-link">your link</label>
+        <input id="g-link" class="link-out" type="text" readonly value="" />
+        <p class="privacy">nothing is uploaded or stored. your words live only inside the link itself,
+          so <strong>anyone who has the link can read them</strong>. share it with your person, not your group chat.</p>
+      </form>
+    </dialog>
+
+    <div id="fallback" class="fallback" hidden>
+      <img src="./fallback.jpg" alt="A still image of the butterfly made of glowing pink words." />
+      <div class="fallback-text">
+        <p class="kicker">still version</p>
+        <p>your browser can't run the 3D butterfly (it needs WebGL 2), so this is a still frame of it.</p>
+        <p class="fallback-msg" id="fallback-msg">and after all this time, you still give me butterflies.</p>
+      </div>
+    </div>
+    <noscript><p class="fallback-noscript">this butterfly needs JavaScript to fly.</p></noscript>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
